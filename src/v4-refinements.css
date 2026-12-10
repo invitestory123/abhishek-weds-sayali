@@ -19,7 +19,6 @@
 .closing { min-height:85svh; background:radial-gradient(ellipse at 50% 20%,rgba(255,252,245,.7),transparent 65%),var(--paper); }
 .closing__content > p:not(.section-kicker) { line-height:1.8; }
 .back-to-top { font-size:11px; min-height:44px; padding-block:14px; }
-[data-section="rsvp"], .rsvp-section, #rsvp, .rsvp, .section.rsvp { display: none !important; }
 
 /* ==========================================================================
    Bahaar Timeline Floral Scroll Flow & Ease Animation
@@ -174,5 +173,36 @@
   .hero__parents {
     max-width: 310px;
     margin-top: 7px;
+  }
+}
+
+.rsvp-card {
+  padding: 2.2rem 1.8rem;
+  border: 1px solid rgba(201, 177, 126, 0.45);
+  border-radius: 26px;
+  background: rgba(255, 253, 248, 0.72);
+  box-shadow: 0 22px 55px -36px rgba(67, 90, 72, 0.25);
+}
+.rsvp-direct-link {
+  color: var(--rose);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(183, 119, 127, 0.4);
+}
+.rsvp-direct-link:hover {
+  color: var(--sage-deep);
+  border-color: var(--sage-deep);
+}
+.check-grid > .check:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.rsvp-form select:disabled,
+.check input:disabled + span {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (max-width: 700px) {
+  .rsvp-card {
+    padding: 1.5rem 1.15rem;
   }
 }

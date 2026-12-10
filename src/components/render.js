@@ -41,8 +41,17 @@ export function renderInvitation(config) {
     dressCode,
     preWeddingEvents,
     program,
+    rsvp,
     sections
   } = config;
+
+  const waNumber = String(rsvp?.whatsappNumber || "").replace(/\D/g, "");
+  const waDisplay = rsvp?.whatsappDisplay || (waNumber ? `+${waNumber}` : "");
+  const directWaUrl = waNumber
+    ? `https://wa.me/${waNumber}?text=${encodeURIComponent(
+        `Namaste! I would like to RSVP for ${couple.closingNames || `${couple.brideName} & ${couple.groomName}`}'s wedding celebrations.`
+      )}`
+    : "#";
 
   const galleryItems = Array.isArray(media.gallery) ? media.gallery : [];
   const closingNames = couple.closingNames
@@ -317,6 +326,86 @@ export function renderInvitation(config) {
               <div class="gift-icon" aria-hidden="true">♡</div>
               <h2>${escapeHtml(copy.giftsTitle)}</h2>
               <p class="lead">${escapeHtml(copy.giftsBody)}</p>
+            </div>
+          </section>`
+        : ""
+    }
+
+    ${
+      sections.rsvp && waNumber
+        ? `<section class="section rsvp-section reveal-on-scroll" id="rsvp">
+            <div class="section__inner section__inner--narrow">
+              ${copy.rsvpKicker ? `<p class="section-kicker">${escapeHtml(copy.rsvpKicker)}</p>` : ""}
+              <h2>${escapeHtml(copy.rsvpTitle || "Will you celebrate with us?")}</h2>
+              ${copy.rsvpSubtitle ? `<p class="rsvp-subtitle">${escapeHtml(copy.rsvpSubtitle)}</p>` : ""}
+
+              <div class="rsvp-card">
+                <form class="rsvp-form" id="rsvp-form" novalidate>
+                  <label>
+                    <span>Your Full Name</span>
+                    <input type="text" name="guestName" placeholder="Enter your name" required />
+                  </label>
+
+                  <fieldset>
+                    <legend>Will you be attending?</legend>
+                    <div class="choice-row">
+                      <label class="choice">
+                        <input type="radio" name="attendance" value="Joyfully Accepts" checked />
+                        <span>Joyfully Accepts</span>
+                      </label>
+                      <label class="choice">
+                        <input type="radio" name="attendance" value="Regretfully Declines" />
+                        <span>Regretfully Declines</span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <label>
+                    <span>Number of Guests</span>
+                    <select name="guestCount">
+                      <option value="1 Guest">1 Guest</option>
+                      <option value="2 Guests" selected>2 Guests</option>
+                      <option value="3 Guests">3 Guests</option>
+                      <option value="4 Guests">4 Guests</option>
+                      <option value="5+ Guests">5+ Guests</option>
+                    </select>
+                  </label>
+
+                  ${
+                    Array.isArray(preWeddingEvents) && preWeddingEvents.length
+                      ? `<fieldset>
+                          <legend>Events Attending</legend>
+                          <div class="check-grid">
+                            ${preWeddingEvents
+                              .map(
+                                (ev) => `
+                              <label class="check">
+                                <input type="checkbox" name="events" value="${escapeHtml(ev.title)}" checked />
+                                <span>${escapeHtml(ev.title)}</span>
+                              </label>`
+                              )
+                              .join("")}
+                          </div>
+                        </fieldset>`
+                      : ""
+                  }
+
+                  <label>
+                    <span>Message or Blessings (Optional)</span>
+                    <textarea name="message" rows="3" placeholder="Share your warm wishes for Sayali &amp; Abhishek"></textarea>
+                  </label>
+
+                  <button type="submit" class="button button--rose button--full">
+                    Send RSVP on WhatsApp ↗
+                  </button>
+
+                  <p class="form-status" id="rsvp-status" role="status" aria-live="polite"></p>
+                  <p class="form-note">
+                    Or message directly on WhatsApp:
+                    <a class="rsvp-direct-link" href="${escapeHtml(directWaUrl)}" target="_blank" rel="noreferrer">${escapeHtml(waDisplay)} ↗</a>
+                  </p>
+                </form>
+              </div>
             </div>
           </section>`
         : ""

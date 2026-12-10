@@ -327,6 +327,79 @@ function setupCalendarButtons(config) {
   });
 }
 
+function setupRsvp(config) {
+  const form = document.getElementById("rsvp-form");
+  const status = document.getElementById("rsvp-status");
+  const waNumber = String(config.rsvp?.whatsappNumber || "").replace(/\D/g, "");
+  if (!form || !waNumber) return;
+
+  const attendanceInputs = [...form.querySelectorAll('input[name="attendance"]')];
+  const eventCheckboxes = [...form.querySelectorAll('input[name="events"]')];
+  const guestCountSelect = form.querySelector('select[name="guestCount"]');
+
+  function syncAttendanceState() {
+    const declining = form.querySelector('input[name="attendance"]:checked')?.value === "Regretfully Declines";
+    eventCheckboxes.forEach((cb) => {
+      cb.disabled = declining;
+    });
+    if (guestCountSelect) guestCountSelect.disabled = declining;
+  }
+
+  attendanceInputs.forEach((radio) => radio.addEventListener("change", syncAttendanceState));
+  syncAttendanceState();
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nameInput = form.querySelector('input[name="guestName"]');
+    const guestName = nameInput?.value.trim() || "";
+
+    if (!guestName) {
+      if (status) {
+        status.classList.remove("is-success");
+        status.textContent = "Please enter your name before sending your RSVP.";
+      }
+      nameInput?.focus();
+      return;
+    }
+
+    const attendance = form.querySelector('input[name="attendance"]:checked')?.value || "Joyfully Accepts";
+    const declining = attendance === "Regretfully Declines";
+    const guestCount = guestCountSelect?.value || "1 Guest";
+    const selectedEvents = eventCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+    const note = form.querySelector('textarea[name="message"]')?.value.trim() || "";
+    const coupleLabel = config.couple?.closingNames || "Sayali & Abhishek";
+
+    const lines = [
+      `Namaste! Wedding RSVP for ${coupleLabel}`,
+      `Name: ${guestName}`,
+      `Response: ${attendance}`
+    ];
+    if (!declining) {
+      lines.push(`Guests: ${guestCount}`);
+      if (selectedEvents.length) lines.push(`Events: ${selectedEvents.join(", ")}`);
+    }
+    if (note) lines.push(`Message: ${note}`);
+
+    const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+
+    if (status) {
+      status.classList.add("is-success");
+      status.innerHTML = "";
+      const msgNode = document.createTextNode(
+        `Opening WhatsApp (${config.rsvp?.whatsappDisplay || `+${waNumber}`}) — `
+      );
+      const link = document.createElement("a");
+      link.href = waUrl;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      link.className = "rsvp-direct-link";
+      link.textContent = "Tap here if it didn’t open ↗";
+      status.append(msgNode, link);
+    }
+  });
+}
+
 function boot() {
   const app = document.getElementById("app");
   if (!app) return;
@@ -341,6 +414,7 @@ function boot() {
   setupGallery(weddingConfig.galleryOptions);
   setupCountdown();
   setupCalendarButtons(weddingConfig);
+  setupRsvp(weddingConfig);
 }
 
 boot();

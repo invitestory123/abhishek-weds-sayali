@@ -53,8 +53,9 @@ export const weddingConfig = {
     giftsTitle: "Your presence is our present",
     giftsBody:
       "Your love, blessings, and good wishes are the greatest gifts we could ever ask for. Your presence alone is a treasure.",
+    rsvpKicker: "Kindly reply",
     rsvpTitle: "Will you celebrate with us?",
-    rsvpSubtitle: "",
+    rsvpSubtitle: "Please confirm your presence via WhatsApp (+91-7350509029) by January 15, 2027.",
     closingKicker: "And so the journey begins",
     closingTitle: "We can't wait to celebrate with you",
     closingBody:
@@ -198,6 +199,8 @@ export const weddingConfig = {
   ],
   rsvp: {
     deadlineIso: "2027-01-15T23:59:59+05:30",
+    whatsappNumber: "917350509029",
+    whatsappDisplay: "+91-7350509029",
     endpoint: "",
     previewStorageKey: "abhishek-sayali-rsvps",
     mealOptions: ["Vegetarian", "No preference"]
@@ -212,7 +215,7 @@ export const weddingConfig = {
     dressCode: true,
     preWeddingEvents: true,
     gifts: true,
-    rsvp: false,
+    rsvp: true,
     closing: true
   },
   theme: {
