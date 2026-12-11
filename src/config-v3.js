@@ -95,7 +95,7 @@ export const weddingConfig = {
     name: SASWAD_VENUE_NAME,
     address: SASWAD_VENUE_ADDRESS,
     mapsUrl: SASWAD_MAPS_URL,
-    note: "Engagement, Haldi, Sangeet, Vidhi, Vidhi Lunch & Varmala will be held at Vrundavan Palace and Lawns, Saswad, Pune.\nReception on January 31, 2027 will be held at Kuber Lawns and Banquet Hall, New Nashik."
+    note: "Engagement, Haldi, Sangeet, Vidhi & Varmala will be held at Vrundavan Palace and Lawns, Saswad, Pune.\nReception on January 31, 2027 will be held at Kuber Lawns and Banquet Hall, New Nashik."
   },
   dressCode: {
     title: "Festive Traditional",
@@ -145,16 +145,6 @@ export const weddingConfig = {
       note: "Sacred morning wedding rituals with family and elders."
     },
     {
-      title: "Vidhi Lunch",
-      start: "2027-01-29T12:30:00+05:30",
-      end: "2027-01-29T15:00:00+05:30",
-      date: "January 29, 2027",
-      time: "12:30 PM onwards",
-      venue: SASWAD_VENUE_SHORT,
-      mapsUrl: SASWAD_MAPS_URL,
-      note: "A traditional festive feast shared with family and loved ones."
-    },
-    {
       title: "Varmala",
       start: "2027-01-29T18:30:00+05:30",
       end: "2027-01-29T22:00:00+05:30",
@@ -180,11 +170,6 @@ export const weddingConfig = {
       time: "10:00 AM · Jan 29",
       title: "Vidhi",
       detail: "Sacred morning rituals at Vrundavan Palace and Lawns, Saswad"
-    },
-    {
-      time: "12:30 PM · Jan 29",
-      title: "Vidhi Lunch",
-      detail: "Traditional wedding feast onwards with family & friends"
     },
     {
       time: "6:30 PM · Jan 29",
